@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EQ Smart</title>
+<meta name="description" content="An equalizer that lives in your menu bar. Pick a sound from a circle and it changes your music, movies, calls and games.">
+<meta property="og:title" content="EQ Smart">
+<meta property="og:description" content="One tap. Every sound on your Mac.">
+<meta property="og:image" content="https://martin45ve.github.io/eqsmart/get/hero-en.jpg">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>:root{--bg:#07060f;--glow:#4a2590;--acc:#c58bff;--btn:#b56cff}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(130vw 720px at 50% 240px,var(--glow),transparent 72%) no-repeat,var(--bg);color:#f6f4fa;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+html:lang(es) .en,html:lang(en) .es{display:none!important}
+img{display:block;max-width:100%;height:auto}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1120px;margin:auto;padding:14px 18px 8px}
+header b{display:flex;align-items:center;gap:10px;font-size:19px}
+header b img{border-radius:9px}
+.lang{display:flex;padding:3px;border-radius:14px;background:#ffffff24}
+.lang button{border:0;border-radius:11px;min-height:44px;padding:0 13px;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;color:#fff;background:none;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#111}
+main{max-width:1120px;margin:auto;padding:0 18px}
+h1{font-size:clamp(34px,9.2vw,58px);line-height:1.06;letter-spacing:-.022em;margin:16px 0 12px;font-weight:750;text-wrap:balance}
+h2{font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px;color:#dcd8e6;max-width:60ch}
+.price{color:var(--acc);font-weight:600}
+.pic{margin-top:18px}
+.round img{margin:auto;width:min(100%,460px);-webkit-mask:radial-gradient(closest-side,#000 98%,transparent 99%);mask:radial-gradient(closest-side,#000 98%,transparent 99%)}
+.card img{border-radius:24px}
+section{margin-top:60px}
+section>img{width:100%;border-radius:20px;margin-bottom:18px}
+.how{margin-top:28px;padding:26px 20px;border-radius:24px;background:#ffffff14}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.b{flex:1 1 150px;display:grid;place-items:center;min-height:50px;padding:0 16px;border:1px solid #ffffff59;border-radius:14px;background:none;color:#fff;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
+.b.main{flex-basis:100%;background:var(--btn);border:0;color:#140a00}
+html.mac .how{display:none}
+.small{font-size:15px;margin:0;color:#b9b4c6}
+footer{display:flex;flex-wrap:wrap;gap:6px 22px;max-width:1120px;margin:36px auto 0;padding:0 18px;font-size:15px;color:#b9b4c6}
+footer a{color:inherit;padding:8px 0}
+.bar{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:#0b0a10;border-top:1px solid #ffffff26}
+.bar span{font-size:14px;color:#dcd8e6;text-align:center}
+.bar button,.bar a{width:min(100%,440px);min-height:52px;display:grid;place-items:center;border:0;border-radius:16px;background:var(--btn);color:#140a00;font-family:inherit;font-weight:700;font-size:19px;line-height:1.2;text-decoration:none;cursor:pointer}
+.bar button span,.bar a span{font-size:19px;color:inherit}
+html:not(.mac) #open,html.mac #send{display:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:820px){.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:20px}
+section:not(.how){display:grid;grid-template-columns:3fr 2fr;gap:44px;align-items:center}section>img{margin:0;max-height:620px;object-fit:contain}}
+</style>
+<script>const STORE="https://apps.apple.com/us/app/eq-smart/id6835565743",NAME="EQ Smart",PAGE="https://martin45ve.github.io/eqsmart/get/";
+const q=new URLSearchParams(location.search),root=document.documentElement;
+// ?from=facebook|x|youtube… = the App Store campaign tag; anything odd is ignored
+const from=/^[a-z0-9-]{1,30}$/.test(q.get("from")||"")?q.get("from"):"web";
+const store=STORE+"?pt=129780780&ct="+from+"&mt=8";
+let lang=q.get("lang");
+if(lang!=="es"&&lang!=="en")lang=/^es/i.test(navigator.language||"")?"es":"en";
+root.lang=lang;
+// iPads say "Mac" too, but they have a touch screen
+const mac=/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints<2;
+if(mac)root.classList.add("mac");
+// On a Mac go on to the App Store by itself (?stay shows this page instead)
+if(mac&&!q.has("stay")&&typeof PREVIEW==="undefined")location.replace(store);
+</script>
+</head>
+<body>
+<header><b><img src="icon.png" width="40" height="40" alt="">EQ Smart</b>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="es">Español</button><button type="button" id="en">English</button></div></header>
+<main>
+<div class="hero"><div class="copy"><h1><span class="es" lang="es">Un toque. Todo el sonido de tu Mac.</span><span class="en" lang="en">One tap. Every sound on your Mac.</span></h1><p><span class="es" lang="es">Un ecualizador que vive en tu barra de menú. Elige un sonido en un círculo y cambia tu música, películas, llamadas y juegos.</span><span class="en" lang="en">An equalizer that lives in your menu bar. Pick a sound from a circle and it changes your music, movies, calls and games.</span></p>
+<p class="price"><span class="es" lang="es">Gratis 3 días. Después, un solo pago de $4.99 (EE. UU.), sin suscripción.</span><span class="en" lang="en">Free for 3 days. Then one payment of $4.99 (US), no subscription.</span></p></div>
+<div class="pic round"><img class="es" src="hero-es.jpg" width="1100" height="1100" alt="El círculo de EQ Smart con sus ocho sonidos"><img class="en" src="hero-en.jpg" width="1100" height="1100" alt="The EQ Smart circle with its eight sounds"></div></div>
+<section class="how" id="how"><div><h2><span class="es" lang="es">¿Lo estás viendo en el teléfono?</span><span class="en" lang="en">Are you on your phone?</span></h2>
+<p><span class="es" lang="es">EQ Smart se instala en una Mac, por eso aquí no se puede descargar. Comparte este enlace y ábrelo después en tu Mac: te lleva directo a la App Store.</span><span class="en" lang="en">EQ Smart installs on a Mac, so you can't download it here. Share this link and open it later on your Mac: it takes you straight to the App Store.</span></p>
+<p class="row"><button type="button" class="b main" id="share"><span class="es" lang="es">Compartir enlace</span><span class="en" lang="en">Share link</span></button><a class="b" id="mail" href="#"><span class="es" lang="es">Enviar por correo</span><span class="en" lang="en">Email it to me</span></a><button type="button" class="b" id="copy"><span class="es" lang="es">Copiar enlace</span><span class="en" lang="en">Copy link</span></button></p>
+<p><span class="es" lang="es">También puedes buscar “EQ Smart” en la App Store de tu Mac.</span><span class="en" lang="en">You can also search “EQ Smart” in the App Store on your Mac.</span></p>
+<p class="small"><span class="es" lang="es">Necesita macOS 14.2 o posterior.</span><span class="en" lang="en">Requires macOS 14.2 or later.</span></p></div></section>
+<section><img class="es" src="foto1-es.jpg" width="1100" height="694" alt="Modo Cine" loading="lazy"><img class="en" src="foto1-en.jpg" width="1100" height="694" alt="Cinema mode" loading="lazy"><div><h2><span class="es" lang="es">Modo Cine</span><span class="en" lang="en">Cinema mode</span></h2><p><span class="es" lang="es">Se enciende solo con tus películas: diálogos más claros y graves más profundos.</span><span class="en" lang="en">Turns on by itself with your movies: clearer dialogue and deeper bass.</span></p></div></section><section><img class="es" src="foto2-es.jpg" width="1100" height="694" alt="Modo Gaming" loading="lazy"><img class="en" src="foto2-en.jpg" width="1100" height="694" alt="Gaming mode" loading="lazy"><div><h2><span class="es" lang="es">Modo Gaming</span><span class="en" lang="en">Gaming mode</span></h2><p><span class="es" lang="es">Detecta tu juego y ajusta el sonido al instante. Pasos y efectos más claros.</span><span class="en" lang="en">Detects your game and tunes the sound instantly. Clearer footsteps and effects.</span></p></div></section><section><img class="es" src="foto3-es.jpg" width="1052" height="660" alt="Cada bocina con su sonido" loading="lazy"><img class="en" src="foto3-en.jpg" width="1052" height="660" alt="Every speaker keeps its sound" loading="lazy"><div><h2><span class="es" lang="es">Cada bocina con su sonido</span><span class="en" lang="en">Every speaker keeps its sound</span></h2><p><span class="es" lang="es">Reconoce tus audífonos y bocinas, y recuerda el sonido que elegiste para cada uno.</span><span class="en" lang="en">It knows your headphones and speakers, and remembers the sound you picked for each one.</span></p></div></section>
+</main>
+<footer><a href="https://martin45ve.github.io/eqsmart/"><span class="es" lang="es">Privacidad</span><span class="en" lang="en">Privacy</span></a><a href="mailto:martin45ve.apps@icloud.com"><span class="es" lang="es">Soporte</span><span class="en" lang="en">Support</span></a><span>© 2026 Martín Garrido</span></footer>
+<div class="bar"><span id="note" role="status"><span class="es" lang="es">Solo para Mac</span><span class="en" lang="en">For Mac only</span></span>
+<button type="button" id="send"><span class="es" lang="es">Enviar a mi Mac</span><span class="en" lang="en">Send to my Mac</span></button><a id="open" href="https://apps.apple.com/us/app/eq-smart/id6835565743"><span class="es" lang="es">Abrir en la App Store</span><span class="en" lang="en">Open in the App Store</span></a></div>
+<script>
+{
+const $=i=>document.getElementById(i),T={
+es:{t:NAME+" para tu Mac",m:"Ábrelo en tu Mac:",c:"Enlace copiado. Pégalo en un mensaje o correo para ti.",f:"Mantén presionado para copiar: "},
+en:{t:NAME+" for your Mac",m:"Open it on your Mac:",c:"Link copied. Paste it in a message or email to yourself.",f:"Press and hold to copy: "}};
+const link=()=>PAGE+"?from="+from+"&lang="+lang;
+const say=s=>{$("note").textContent=s};
+function set(l){lang=l;root.lang=l;for(const x of["es","en"])$(x).setAttribute("aria-pressed",x===l);
+ $("mail").href="mailto:?subject="+encodeURIComponent(T[l].t)+"&body="+encodeURIComponent(T[l].m+"\n"+link())}
+async function copy(){try{await navigator.clipboard.writeText(link());say(T[lang].c)}catch{say(T[lang].f+link())}}
+$("es").onclick=()=>set("es");$("en").onclick=()=>set("en");
+$("copy").onclick=copy;$("open").href=store;
+$("send").onclick=$("share").onclick=async()=>{if(!navigator.share)return copy();
+ try{await navigator.share({title:T[lang].t,text:T[lang].m,url:link()})}catch(e){if(e.name!=="AbortError")copy()}};
+set(lang);
+}
+</script>
+</body>
+</html>
